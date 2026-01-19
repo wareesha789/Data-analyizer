@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Cleaner SaaS</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fcc500;
+            font-family: Arial, sans-serif;
+        }
+        h2 {
+            font-weight: bold;
+            color: #1c1c1c;
+        }
+        .card-header {
+            background-color: #1c8f6a;
+            color: white;
+            font-weight: bold;
+        }
+        .btn-primary {
+            background-color: #fa5081;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #e6456b;
+        }
+        .btn-success {
+            background-color: #1c8f6a;
+            border: none;
+        }
+        .btn-success:hover {
+            background-color: #166e53;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #6c757d;
+        }
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .card {
+            border-radius: 12px;
+        }
+        .container {
+            max-width: 900px;
+        }
+    </style>
+</head>
+<body>
+<div class="container my-5">
+
+    <h2 class="text-center mb-4"> Data Cleaner & Analyzer</h2>
+
+    <!-- Upload Form -->
+    <form method="POST" enctype="multipart/form-data" class="mb-4">
+        <div class="mb-3">
+            <input type="file" name="file" class="form-control" required>
+        </div>
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary btn-lg">Upload & Analyze</button>
+        </div>
+    </form>
+
+    {% if table %}
+    <!-- Preview Table -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header">
+            Preview (First 20 rows)
+        </div>
+        <div class="card-body table-container">
+            {{ table | safe }}
+        </div>
+    </div>
+
+    <!-- Summary Statistics -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header">
+            Summary Statistics
+        </div>
+        <div class="card-body table-container">
+            {{ stats | safe }}
+        </div>
+    </div>
+
+    <!-- Download Cleaned File -->
+    <div class="text-center mb-4">
+        <a href="{{ download_url }}" class="btn btn-success btn-lg" download>Download Cleaned File</a>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        <p>Wareesha Saqib SaaS &copy; 2026 | Built with Flask & Python</p>
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
